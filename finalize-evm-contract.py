@@ -16,6 +16,7 @@ def main():
 
     # Determine API URL based on network
     api_url = constants.TESTNET_API_URL if args.network == "testnet" else constants.MAINNET_API_URL
+    print(api_url)
 
     # Determine input value
     if args.input.lower() == "first":
@@ -38,7 +39,7 @@ def main():
             "input": input_value,
         }
     nonce = get_timestamp_ms()
-    signature = sign_l1_action(exchange.wallet, finalize_action, None, nonce, None, False)
+    signature = sign_l1_action(exchange.wallet, finalize_action, None, nonce, None, args.network == "mainnet")
     payload = {
         "action": finalize_action,
         "nonce": nonce,
